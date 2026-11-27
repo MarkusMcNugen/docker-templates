@@ -10,96 +10,11 @@
   <Overview>OpenConnect server is an SSL VPN server. Its purpose is to be a secure, small, fast and configurable VPN server. It implements the OpenConnect SSL VPN protocol, and has also (currently experimental) compatibility with clients using the AnyConnect SSL VPN protocol. The OpenConnect protocol provides a dual TCP/UDP VPN channel, and uses the standard IETF security protocols to secure it. This container is an automated build linked to alpine. The dockerfile was written to always download and compile the latest release of OpenConnect VPN server when built.</Overview>
   <Category>Network:Other</Category>
   <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/openconnect-template</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/openconnect-template.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/ocserv-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <DateInstalled>1518285860</DateInstalled>
-  <Description>OpenConnect server is an SSL VPN server. Its purpose is to be a secure, small, fast and configurable VPN server. It implements the OpenConnect SSL VPN protocol, and has also (currently experimental) compatibility with clients using the AnyConnect SSL VPN protocol. The OpenConnect protocol provides a dual TCP/UDP VPN channel, and uses the standard IETF security protocols to secure it. This container is an automated build linked to alpine. The dockerfile was written to always download and compile the latest release of OpenConnect VPN server when built.</Description>
-  <Networking>
-    <Mode>br0</Mode>
-    <Publish>
-      <Port>
-        <HostPort>4443</HostPort>
-        <ContainerPort/>
-        <Protocol>tcp</Protocol>
-      </Port>
-      <Port>
-        <HostPort>4443</HostPort>
-        <ContainerPort/>
-        <Protocol>udp</Protocol>
-      </Port>
-    </Publish>
-  </Networking>
-  <Data>
-    <Volume>
-      <HostDir>/mnt/cache/appdata/openconnect/</HostDir>
-      <ContainerDir>/config</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-  </Data>
-  <Environment>
-    <Variable>
-      <Value>4443</Value>
-      <Name>LISTEN_PORT</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>8.8.8.8,37.235.1.174,8.8.4.4,37.235.1.177</Value>
-      <Name>DNS_SERVERS</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>VPN CA</Value>
-      <Name>CA_CN</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>OCSERV</Value>
-      <Name>CA_ORG</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>9999</Value>
-      <Name>CA_DAYS</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>vpn.example.com</Value>
-      <Name>SRV_CN</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>My Company</Value>
-      <Name>SRV_ORG</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>9999</Value>
-      <Name>SRV_DAYS</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>all</Value>
-      <Name>TUNNEL_MODE</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value/>
-      <Name>TUNNEL_ROUTES</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value/>
-      <Name>SPLIT_DNS_DOMAINS</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>no</Value>
-      <Name>POWER_USER</Name>
-      <Mode/>
-    </Variable>
-  </Environment>
   <Config Name="4443/tcp" Target="" Default="4443" Mode="tcp" Description="Container Port: 4443/tcp" Type="Port" Display="always" Required="true" Mask="false">4443</Config>
   <Config Name="4443/udp" Target="" Default="4443" Mode="udp" Description="Container Port: 4443/udp" Type="Port" Display="always" Required="true" Mask="false">4443</Config>
   <Config Name="LISTEN_PORT" Target="LISTEN_PORT" Default="4443" Mode="" Description="Container Variable: LISTEN_PORT" Type="Variable" Display="always" Required="false" Mask="false">4443</Config>
