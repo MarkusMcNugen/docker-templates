@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Docker images I build and maintain, with their Unraid templates: CrushFTP, which runs CrushFTP 10 or 11 or CrushMFT 27 and keeps it on the vendor's newest build; SFTP, a hardened OpenSSH SFTP server with an optional admin web UI and file browser; qBittorrent behind an OpenVPN or WireGuard tunnel with a fail-closed firewall; and an OpenConnect VPN server. Each template links its image's documentation. Ask questions in the support thread on the Unraid forums, and report bugs on each project's GitHub page.</Profile>
+  <Icon>https://avatars.githubusercontent.com/u/14831105</Icon>
+  <WebPage>https://github.com/MarkusMcNugen</WebPage>
+  <Forum>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Forum>
+</CommunityApplications>
