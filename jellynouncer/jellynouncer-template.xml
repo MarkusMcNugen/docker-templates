@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>Jellynouncer</Name>
+  <Repository>markusmcnugen/jellynouncer:2</Repository>
+  <Registry>https://hub.docker.com/r/markusmcnugen/jellynouncer/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
+  <Project>https://github.com/MarkusMcNugen/Jellynouncer</Project>
+  <ReadMe>https://wiki.variablyconstant.com/jellynouncer/</ReadMe>
+  <Overview>Announces new and upgraded media from a Jellyfin library in Discord: a new movie, episode, album, book, audiobook or music video, or a better copy of one already there, such as 1080p to 4K, SDR to HDR or stereo to surround, with its ratings and artwork, posted to the channel for its kind or its library. [br][br]Fill in the Jellyfin and Discord variables and start the container, then point Jellyfin's Webhook plugin at http://SERVER:1984/webhook, with this server's address as SERVER. The web interface, on port 1985, sets up everything else and shows the history, the logs and the backups. A variable filled in here wins over the web interface's Configuration page; one left empty leaves its setting to the page. [br][br]Until sign-in is on, the web interface answers only addresses that are not public on the internet. Turn sign-in on before you make it reachable from the internet.</Overview>
+  <Changes>
+### 2.1.0
+- Reads the library incrementally every ten minutes, with a full check for removed items once a day, and keeps every field Jellyfin has for each item for templates to use.
+- Announces books, audiobooks and music videos, from Jellyfin's library events.
+- Holds a deletion until the item has stayed gone, so a replaced or renamed file is announced once, as an upgrade.
+- Each library can post to any webhook or to none, and posts work in Discord forum channels.
+- Every rating links to the title's page at its source, and MDBList adds current Rotten Tomatoes and Metacritic scores.
+- View-only accounts, and until sign-in is on, the web interface answers only addresses that are not public on the internet.
+- Images for amd64 and arm64, each scanned before it is published.
+
+Every change: https://github.com/MarkusMcNugen/Jellynouncer/blob/main/CHANGELOG.md
+  </Changes>
+  <Date>2026-12-04</Date>
+  <License>MIT</License>
+  <Category>MediaApp:Other Tools:Utilities Social:</Category>
+  <ExtraSearchTerms>jellyfin discord announcer announcements notifications notify webhook upgrades</ExtraSearchTerms>
+  <WebUI>http://[IP]:[PORT:1985]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/jellynouncer-template.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/jellynouncer.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/screenshot-overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/screenshot-discord-upgrade.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/screenshot-discord-movie.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/jellynouncer/screenshot-item-window.png</Screenshot>
+  <ExtraParams>--security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>Jellyfin with its Webhook plugin, which sends Jellyfin's events to Jellynouncer: https://wiki.variablyconstant.com/jellynouncer/how-to/How-To-Set-Up-The-Jellyfin-Webhook-Plugin/
+A Discord webhook for the channel the posts go to.</Requires>
+  <Config Name="Webhook port" Target="1984" Default="1984" Mode="tcp" Description="Jellyfin's Webhook plugin posts to this port, at /webhook." Type="Port" Display="always" Required="true" Mask="false">1984</Config>
+  <Config Name="Web interface port" Target="1985" Default="1985" Mode="tcp" Description="The web interface, over HTTP." Type="Port" Display="always" Required="false" Mask="false">1985</Config>
+  <Config Name="Web interface HTTPS port" Target="9000" Default="9000" Mode="tcp" Description="The web interface over HTTPS, once HTTPS is on in its Configuration page." Type="Port" Display="advanced" Required="false" Mask="false">9000</Config>
+  <Config Name="Config" Target="/app/config" Default="/mnt/user/appdata/jellynouncer/config" Mode="rw" Description="config.json, the settings the web interface saves." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/jellynouncer/config</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/jellynouncer/data" Mode="rw" Description="The databases, the backups and the secret that signs sign-ins." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/jellynouncer/data</Config>
+  <Config Name="Templates" Target="/app/templates" Default="/mnt/user/appdata/jellynouncer/templates" Mode="rw" Description="The templates that shape each post." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/jellynouncer/templates</Config>
+  <Config Name="Logs" Target="/app/logs" Default="/mnt/user/appdata/jellynouncer/logs" Mode="rw" Description="The log files." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/jellynouncer/logs</Config>
+  <Config Name="Jellyfin address" Target="JELLYFIN_SERVER_URL" Default="" Mode="" Description="The address Jellynouncer reaches Jellyfin at, such as http://192.168.1.20:8096." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Jellyfin API key" Target="JELLYFIN_API_KEY" Default="" Mode="" Description="A key from Jellyfin's Dashboard, under API Keys." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Jellyfin user ID" Target="JELLYFIN_USER_ID" Default="" Mode="" Description="The Jellyfin user whose view of the library Jellynouncer reads. The ID is in the address bar on that user's page under Dashboard, Users." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Discord webhook" Target="DISCORD_WEBHOOK_URL" Default="" Mode="" Description="The Discord webhook posts go to when their kind or library has none of its own." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Jellyfin public address" Target="JELLYFIN_PUBLIC_URL" Default="" Mode="" Description="The address people open Jellyfin at, for the links and pictures in posts. Empty: the Jellyfin address serves for both." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Discord webhook for movies" Target="DISCORD_WEBHOOK_URL_MOVIES" Default="" Mode="" Description="Posts about movies go here." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Discord webhook for TV" Target="DISCORD_WEBHOOK_URL_TV" Default="" Mode="" Description="Posts about series, seasons and episodes go here." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Discord webhook for music" Target="DISCORD_WEBHOOK_URL_MUSIC" Default="" Mode="" Description="Posts about music and music videos go here." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="OMDb API key" Target="OMDB_API_KEY" Default="" Mode="" Description="Optional, for ratings from OMDb." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="TMDb API key" Target="TMDB_API_KEY" Default="" Mode="" Description="Optional, for ratings and artwork from TMDb." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="TheTVDB API key" Target="TVDB_API_KEY" Default="" Mode="" Description="Optional, for ratings and artwork from TheTVDB." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="MDBList API key" Target="MDBLIST_API_KEY" Default="" Mode="" Description="Optional, a free key from mdblist.com, for current Rotten Tomatoes and Metacritic scores." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Trusted proxies" Target="FORWARDED_ALLOW_IPS" Default="" Mode="" Description="Reverse proxies trusted to send X-Forwarded headers, as addresses or CIDR ranges separated by commas. Empty: loopback and Docker's bridge networks, so name a proxy at a LAN address here." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="The user the services run as; 99 is Unraid's nobody." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="The group the services run as; 100 is Unraid's users." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+</Container>

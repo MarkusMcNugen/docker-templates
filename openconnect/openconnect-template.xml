@@ -1,33 +1,58 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
   <Name>OpenConnectServer</Name>
   <Repository>markusmcnugen/openconnect</Repository>
-  <Registry>https://hub.docker.com/r/markusmcnugen/ocserv/</Registry>
-  <Network>br0</Network>
-  <MyIP></MyIP>
-  <Privileged>true</Privileged>
+  <Registry>https://hub.docker.com/r/markusmcnugen/openconnect/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
-  <Overview>OpenConnect server is an SSL VPN server. Its purpose is to be a secure, small, fast and configurable VPN server. It implements the OpenConnect SSL VPN protocol, and has also (currently experimental) compatibility with clients using the AnyConnect SSL VPN protocol. The OpenConnect protocol provides a dual TCP/UDP VPN channel, and uses the standard IETF security protocols to secure it. This container is an automated build linked to alpine. The dockerfile was written to always download and compile the latest release of OpenConnect VPN server when built.</Overview>
-  <Category>Network:Other</Category>
-  <WebUI/>
+  <Project>https://github.com/MarkusMcNugen/docker-openconnect</Project>
+  <ReadMe>https://wiki.variablyconstant.com/docker-openconnect/how-to/run-on-unraid/</ReadMe>
+  <Overview>ocserv, the OpenConnect VPN server, built from its newest signed release: OpenConnect clients and Cisco Secure Client (AnyConnect) connect to it over TLS, with a UDP channel for speed. It runs without privileged mode and closes the paths a VPN can leak through, IPv6 and DNS included. [br][br]Set VPN name to the name clients connect to, and forward port 4443, TCP and UDP, from your router. On first start the container makes a private CA and the server's certificate in the appdata folder, and its log prints the key pin clients use to recognize the server. [br][br]Set Admin panel to true and Panel networks to your LAN for a web admin panel on port 8443, with VPN users and groups, sessions, a firewall policy, bans, certificates, alerts and backups. The first admin's one-time password is in the container's log. A variable filled in here wins over the panel's Settings page; one left empty leaves its setting to the page. [br][br]Leave Privileged off and keep the Extra Parameters: they give the container the tun device and the capabilities it needs, and nothing more.</Overview>
+  <Changes>
+### 3.0.0
+- The admin panel's Firewall page holds an ordered firewall policy for VPN clients' traffic, with rules between clients, users, groups, networks and named objects, applied from a draft with a preview.
+- The admin panel can be a bouncer for a CrowdSec running on the host or in another container.
+- Intrusion detection: Suricata can watch the traffic in the tunnels and raise alerts.
+- The certificates the image issues last 397 days and are renewed 30 days before they expire, while the container runs.
+- Every firewall feature works on hosts that fall back to legacy iptables.
+
+### 2.1.0
+- A data allowance per day or month, and a last day, for each VPN user or group.
+- Onboarding by email with a one-time setup link, and passkeys on the user portal.
+
+Every change: https://github.com/MarkusMcNugen/docker-openconnect/blob/main/CHANGELOG.md
+  </Changes>
+  <Date>2026-12-01</Date>
+  <License>GPL-3.0</License>
+  <Category>Network:VPN Security:</Category>
+  <ExtraSearchTerms>ocserv openconnect anyconnect cisco secure-client ssl-vpn vpn-server dtls two-factor</ExtraSearchTerms>
+  <WebUI>https://[IP]:[PORT:8443]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/openconnect-template.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/ocserv-icon.png</Icon>
-  <ExtraParams/>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-firewall.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-users.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-sessions.png</Screenshot>
+  <ExtraParams>--device=/dev/net/tun --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=FOWNER --cap-add=KILL --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETUID --security-opt=no-new-privileges:true --read-only --tmpfs=/run --tmpfs=/tmp --sysctl=net.ipv4.ip_forward=1 --sysctl=net.ipv6.conf.all.forwarding=1 --sysctl=net.ipv6.conf.all.disable_ipv6=0 --sysctl=net.ipv6.conf.default.disable_ipv6=0</ExtraParams>
   <PostArgs/>
-  <DateInstalled>1518285860</DateInstalled>
-  <Config Name="4443/tcp" Target="" Default="4443" Mode="tcp" Description="Container Port: 4443/tcp" Type="Port" Display="always" Required="true" Mask="false">4443</Config>
-  <Config Name="4443/udp" Target="" Default="4443" Mode="udp" Description="Container Port: 4443/udp" Type="Port" Display="always" Required="true" Mask="false">4443</Config>
-  <Config Name="LISTEN_PORT" Target="LISTEN_PORT" Default="4443" Mode="" Description="Container Variable: LISTEN_PORT" Type="Variable" Display="always" Required="false" Mask="false">4443</Config>
-  <Config Name="DNS_SERVERS" Target="DNS_SERVERS" Default="8.8.8.8,37.235.1.174,8.8.4.4,37.235.1.177" Mode="" Description="Container Variable: DNS_SERVERS" Type="Variable" Display="always" Required="false" Mask="false">8.8.8.8,37.235.1.174,8.8.4.4,37.235.1.177</Config>
-  <Config Name="CA_CN" Target="CA_CN" Default="VPN CA" Mode="" Description="Name of CA for generated certs" Type="Variable" Display="always" Required="false" Mask="false">VPN CA</Config>
-  <Config Name="CA_ORG" Target="CA_ORG" Default="OCSERV" Mode="" Description="Organization of CA for generated certs" Type="Variable" Display="always" Required="false" Mask="false">OCSERV</Config>
-  <Config Name="CA_DAYS" Target="CA_DAYS" Default="9999" Mode="" Description="Days CA cert is valid for generated certs" Type="Variable" Display="always" Required="false" Mask="false">9999</Config>
-  <Config Name="SRV_CN" Target="SRV_CN" Default="vpn.example.com" Mode="" Description="Name of server for generated certs" Type="Variable" Display="always" Required="false" Mask="false">vpn.example.com</Config>
-  <Config Name="SRV_ORG" Target="SRV_ORG" Default="My Company" Mode="" Description="Organization of server for generated certs" Type="Variable" Display="always" Required="false" Mask="false">My Company</Config>
-  <Config Name="SRV_DAYS" Target="SRV_DAYS" Default="9999" Mode="" Description="Days server cert is valid for generated certs" Type="Variable" Display="always" Required="false" Mask="false">9999</Config>
-  <Config Name="config" Target="/config" Default="/mnt/cache/appdata/openconnect/" Mode="rw" Description="Container Path: /config" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/cache/appdata/openconnect/</Config>
-  <Config Name="TUNNEL_MODE" Target="TUNNEL_MODE" Default="all" Mode="" Description="Container Variable: TUNNEL_MODE" Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
-  <Config Name="TUNNEL_ROUTES" Target="TUNNEL_ROUTES" Default="" Mode="" Description="Container Variable: TUNNEL_ROUTES" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="SPLIT_DNS_DOMAINS" Target="SPLIT_DNS_DOMAINS" Default="" Mode="" Description="Container Variable: SPLIT_DNS_DOMAINS" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="POWER_USER" Target="POWER_USER" Default="no" Mode="" Description="Container Variable: POWER_USER" Type="Variable" Display="advanced" Required="false" Mask="false">no</Config>
+  <CPUset/>
+  <Requires>The tun device and the NET_ADMIN capability, which the Extra Parameters give it, and port 4443, TCP and UDP, forwarded from your router for clients outside your network.</Requires>
+  <Config Name="VPN port (TCP)" Target="4443" Default="4443" Mode="tcp" Description="Clients connect here over TLS. Forward it from your router." Type="Port" Display="always" Required="true" Mask="false">4443</Config>
+  <Config Name="VPN port (UDP)" Target="4443" Default="4443" Mode="udp" Description="The UDP channel for speed. Forward it from your router too." Type="Port" Display="always" Required="false" Mask="false">4443</Config>
+  <Config Name="Admin panel port" Target="8443" Default="8443" Mode="tcp" Description="The web admin panel, over HTTPS, when Admin panel is true." Type="Port" Display="always" Required="false" Mask="false">8443</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/openconnect" Mode="rw" Description="Users, certificates, settings and the panel's data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/openconnect</Config>
+  <Config Name="VPN name" Target="SRV_CN" Default="" Mode="" Description="The host name clients connect to, written into the server certificate." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Admin panel" Target="PANEL_ENABLED" Default="false" Mode="" Description="true runs the web admin panel on the admin panel port." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Panel address" Target="PANEL_HOSTNAME" Default="" Mode="" Description="The name or address you open the panel at; the panel refuses any other. Empty: the VPN name. Set this server's address to open the panel from the Docker tab." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Panel networks" Target="PANEL_ALLOWED_NETWORKS" Default="" Mode="" Description="Networks that may reach the panel, such as your LAN, 192.168.1.0/24, beyond loopback, the Docker host and the VPN's own clients." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Panel trusted networks" Target="PANEL_LAN_NETWORKS" Default="" Mode="" Description="Networks from which an admin signs in with the password alone; from anywhere else the panel also asks for a second factor." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Tunnel mode" Target="TUNNEL_MODE" Default="" Mode="" Description="all sends every client packet through the VPN; split-include sends only Tunnel routes. Empty: all, or what the panel's Settings page sets." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Tunnel routes" Target="TUNNEL_ROUTES" Default="" Mode="" Description="Networks sent through the VPN in split-include mode, such as your LAN, 192.168.1.0/24, separated by commas." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="DNS servers" Target="DNS_SERVERS" Default="" Mode="" Description="DNS servers given to clients, separated by commas. Empty: 9.9.9.9 and 1.1.1.1, or what the panel's Settings page sets." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Split DNS domains" Target="SPLIT_DNS_DOMAINS" Default="" Mode="" Description="Domains resolved by the DNS servers above, while other names use the client's own resolver." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="The appdata folder's owner; 99 is Unraid's nobody, so the folder can be read and edited over the network share." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="The appdata folder's group; 100 is Unraid's users." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
 </Container>

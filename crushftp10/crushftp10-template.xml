@@ -9,12 +9,30 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
   <Project>https://github.com/MarkusMcNugen/docker-CrushFTP</Project>
-  <ReadMe>https://github.com/MarkusMcNugen/docker-CrushFTP#readme</ReadMe>
+  <ReadMe>https://wiki.variablyconstant.com/docker-crushftp/how-to/run-on-unraid/</ReadMe>
   <Overview>CrushFTP 10 and 11 or CrushMFT 27, for FTP, FTPS, SFTP, HTTPS and WebDAV, in one container. On first start it downloads the version you choose into the Config folder, CrushMFT 27 unless CrushFTP version says 10 or 11, checks the download, and runs it as nobody:users. Each later start moves it to the vendor's newest build of that version; a newer major version only comes with CrushFTP upgrade. [br][br]The first administrator, crushadmin, gets a random password in admin-password.txt in the Config folder: open the web UI, sign in, change it, and delete the file. Each version needs its own license from the vendor; CrushMFT 27 has a free one. [br][br]Coming from the old CrushFTP 10 image: it kept resetting the administrator's password to a value anyone could know. The first start gives that administrator a new random password in admin-password.txt, once, and keeps your CrushFTP 10.</Overview>
+  <Changes>
+### 2.0.3
+- A volume the old image made is given to PUID:PGID file by file, so the update and the server no longer fail on files root left behind.
+- An update that cannot be installed changes nothing, and the installed build starts with a warning naming why.
+- Every start opens with a banner naming the image, its version and its maintainer, and a newer image on Docker Hub if one is out.
+
+### 2.0.2
+- A documentation site, with a first-server tutorial, how-to guides, explanations and reference.
+- CRUSHFTP_UPDATES=off holds the installed build at every start.
+
+Every change: https://github.com/MarkusMcNugen/docker-CrushFTP/blob/main/CHANGELOG.md
+  </Changes>
+  <Date>2026-11-28</Date>
+  <License>MIT for the image. CrushFTP needs a license from its vendor; CrushMFT 27's is free.</License>
   <Category>Network:FTP Network:Web Backup: Cloud:</Category>
+  <ExtraSearchTerms>crushftp crushmft ftp ftps sftp webdav https file-transfer mft</ExtraSearchTerms>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/crushftp10/crushftp10-template.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/crushftp10/crushftp.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/crushftp10/screenshot-sign-in.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/crushftp10/screenshot-dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/crushftp10/screenshot-license.png</Screenshot>
   <ExtraParams>--stop-timeout=120</ExtraParams>
   <PostArgs/>
   <CPUset/>

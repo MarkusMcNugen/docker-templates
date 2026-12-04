@@ -9,12 +9,34 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
   <Project>https://github.com/MarkusMcNugen/docker-sftp</Project>
-  <ReadMe>https://markusmcnugen.github.io/docker-sftp/</ReadMe>
+  <ReadMe>https://wiki.variablyconstant.com/docker-sftp/how-to/run-on-unraid/</ReadMe>
   <Overview>A hardened OpenSSH SFTP server in one container, with an optional admin web UI and file browser behind two-factor sign-in. Each account is jailed in its home directory, fail2ban bans password guessers, and the /config folder holds everything, applied again on every start. [br][br]The admin web UI is on, over HTTPS on port 8443. The server starts with no account yet; on first start the container's log prints a setup link for the first admin that works once, for one hour: open it with this server's address and the web UI port, then choose a name and a password. The web UI adds and changes accounts, keys, permissions, groups, settings, bans and country rules, and changes apply at once. Change the server's settings there rather than adding variables here: a variable set here wins over the Settings page, even when it is empty. [br][br]The file browser is on too, over HTTPS on port 8444, for accounts given web access: an admin makes each one a sign-in link on its page in the web UI, and the account holder then works with their files in a browser. [br][br]Give an account a folder with another path: a share on the host, mounted in the container at /home/NAME/FOLDER, where NAME is the account's name.</Overview>
+  <Changes>
+### 2.3.2
+- The log's labels are colored on the console, and NO_COLOR turns the colors off.
+- Every start opens with a banner naming the image, its version and its maintainer, and a newer image on Docker Hub if one is out.
+
+### 2.3.1
+- With the admin web UI on, the container starts with no account yet, so a fresh install comes up for its first admin to add accounts in the browser.
+
+### 2.3.0
+- The sign-in check learns where each account signs in from, and holds a sign-in from a new country, or from one too far away to have traveled from in time, until an admin approves it.
+- Failed sign-ins to one account from several addresses lock it to the networks it signed in from before.
+- The Unraid template turns the file browser on.
+
+Every change: https://github.com/MarkusMcNugen/docker-sftp/blob/main/CHANGELOG.md
+  </Changes>
+  <Date>2026-11-28</Date>
+  <License>MIT</License>
   <Category>Network:FTP Security:</Category>
+  <ExtraSearchTerms>sftp ssh scp rsync openssh fail2ban two-factor 2fa file-browser file-transfer</ExtraSearchTerms>
   <WebUI>https://[IP]:[PORT:8443]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/sftp-template.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/SFTP.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/screenshot-status.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/screenshot-accounts.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/screenshot-bans.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/sftp/screenshot-file-browser.png</Screenshot>
   <ExtraParams>--cap-add=NET_ADMIN --cap-add=NET_RAW</ExtraParams>
   <PostArgs/>
   <CPUset/>
