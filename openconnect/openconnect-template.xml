@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
-  <Name>OpenConnectServer</Name>
+  <Name>openconnect</Name>
   <Repository>markusmcnugen/openconnect</Repository>
   <Registry>https://hub.docker.com/r/markusmcnugen/openconnect/</Registry>
   <Network>bridge</Network>
