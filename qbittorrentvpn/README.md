@@ -7,7 +7,7 @@
 
 ## qBittorrent behind an OpenVPN or WireGuard tunnel with a fail-closed firewall
 
-Setting the template up, the Extra Parameters it carries, and where the VPN configuration goes: [Run on Unraid](https://markusmcnugen.github.io/docker-qBittorrentvpn/docs/how-to/run-on-unraid/).
+Setting the template up, the Extra Parameters it carries, and where the VPN configuration goes: [Run on Unraid](https://wiki.variablyconstant.com/docker-qbittorrentvpn/how-to/run-on-unraid/).
 
 # URLs
 Docker Maintainer:  

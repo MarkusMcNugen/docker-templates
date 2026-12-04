@@ -33,7 +33,7 @@ Every change: https://github.com/MarkusMcNugen/docker-qBittorrentvpn/blob/main/C
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/qbittorrentvpn/qbittorrentvpn-template.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/qbittorrentvpn/qbittorrentvpn-icon.png</Icon>
-  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/qbittorrentvpn/screenshot-transfers.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/qbittorrentvpn/Screenshot.png</Screenshot>
   <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --stop-timeout=150</ExtraParams>
   <PostArgs/>
   <CPUset/>
