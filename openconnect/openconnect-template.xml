@@ -31,7 +31,7 @@ Every change: https://github.com/MarkusMcNugen/docker-openconnect/blob/main/CHAN
   <ExtraSearchTerms>ocserv openconnect anyconnect cisco secure-client ssl-vpn vpn-server dtls two-factor</ExtraSearchTerms>
   <WebUI>https://[IP]:[PORT:8443]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/openconnect-template.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/ocserv-icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/openconnect.png</Icon>
   <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-dashboard.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-firewall.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/openconnect/screenshot-users.png</Screenshot>
