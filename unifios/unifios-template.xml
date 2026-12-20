@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>unifios</Name>
+  <Repository>markusmcnugen/unifios</Repository>
+  <Registry>https://hub.docker.com/r/markusmcnugen/unifios/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
+  <Project>https://github.com/MarkusMcNugen/docker-unifios</Project>
+  <ReadMe>https://wiki.variablyconstant.com/docker-unifios/how-to/run-on-unraid/</ReadMe>
+  <Overview>Ubiquiti's UniFi OS Server, with UniFi Network, in one container. The image contains no Ubiquiti code: the first start downloads Ubiquiti's own installer, about 760 MB, checks it against the SHA-256 Ubiquiti publishes and unpacks it, which takes a few minutes, and the log says when UniFi OS starts. [br][br]Set Inform address to this server's address, the one devices are told to inform at, then open the web interface on port 11443 and set UniFi OS up. Keep the device inform port at 8080 on the host. [br][br]Version chooses the build: latest, the newest including release candidates; stable, the newest official release; live, Ubiquiti's newest release, looked up at each start; or an exact version. With latest, stable or live, an update asked for in UniFi OS's interface is installed by the next start, which the restart policy in the Extra Parameters runs. An older build is refused over data a newer one has run on, and while a USG or another gateway UniFi Network 11 no longer supports is adopted, UniFi Network stays below 11. [br][br]To move from the classic UniFi Network application, put its backup, a .unf file, in the appdata folder's import folder before the first start. Setup offers to restore it when you sign in to a UI account; with a local account, restore it after setup on the Backups tab of UniFi OS's Control Plane. [br][br]A firewall inside the container lets in only the ports Ubiquiti publishes and drops the rest. On bridge, publish any other port your devices or features use; on br0 the container has an address of its own on your LAN, and its ports need no publishing. [br][br]Leave Privileged off and keep the Extra Parameters: they give systemd a private cgroup namespace and UniFi OS the capabilities it needs, and the start drops SYS_ADMIN once it has used it.</Overview>
+  <Changes>
+### 2026.12.20
+- First release: UniFi OS Server, with UniFi Network, installed on the first start from Ubiquiti's own installer and checked against Ubiquiti's SHA-256.
+- Version chooses latest, stable, live or an exact build, and an older build is refused over data a newer one has run on.
+- A firewall inside the container lets in only the ports Ubiquiti publishes.
+- While a USG or another gateway UniFi Network 11 no longer supports is adopted, UniFi Network stays below 11.
+- A classic UniFi Network backup in the import folder is offered to setup when you sign in to a UI account.
+
+Every change: https://github.com/MarkusMcNugen/docker-unifios/blob/main/CHANGELOG.md
+  </Changes>
+  <Date>2026-12-20</Date>
+  <License>GPL-3.0</License>
+  <Category>Network:Management</Category>
+  <ExtraSearchTerms>unifi unifi-os uos ubiquiti ubnt unifi-network unifi-controller controller network-application</ExtraSearchTerms>
+  <WebUI>https://[IP]:[PORT:443]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/unifios-template.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/unifios.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/screenshot-console.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/screenshot-network.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/screenshot-start-log.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/MarkusMcNugen/docker-templates/master/unifios/screenshot-setup-import.png</Screenshot>
+  <ExtraParams>--hostname=unifios --restart=unless-stopped --stop-timeout=120 --ulimit=core=-1 --cgroupns=private --cap-add=SYS_ADMIN --cap-add=NET_ADMIN --cap-add=NET_RAW --tmpfs=/run:exec --tmpfs=/run/lock --tmpfs=/tmp:exec</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>An amd64 server. Raise the Docker container stop timeout, under Settings > Docker in the advanced view, to 120 s, and the Shutdown time-out, under Settings > Disk Settings, past it: Unraid stops containers with its own timeout, 10 s unless raised, and UniFi OS's databases need longer to close.</Requires>
+  <Config Name="Web interface" Target="443" Default="11443" Mode="tcp" Description="UniFi OS's web interface, over HTTPS. 11443 on the host keeps clear of Unraid's own web interface on 443." Type="Port" Display="always" Required="true" Mask="false">11443</Config>
+  <Config Name="Device inform" Target="8080" Default="8080" Mode="tcp" Description="Devices inform UniFi Network here. Keep 8080 on the host too: devices are told port 8080." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="STUN" Target="3478" Default="3478" Mode="udp" Description="STUN, for devices." Type="Port" Display="always" Required="false" Mask="false">3478</Config>
+  <Config Name="Device discovery" Target="10002" Default="10001" Mode="udp" Description="Device discovery on your LAN. The image's relay on the container's 10002 passes each discovery broadcast on to both of UniFi OS's listeners on 10001. Keep 10001 on the host: devices broadcast to it." Type="Port" Display="always" Required="false" Mask="false">10001</Config>
+  <Config Name="Appdata" Target="/unifios" Default="/mnt/user/appdata/unifios" Mode="rw" Description="UniFi OS's data, UniFi Network's database and the installer cache. A classic UniFi Network backup put in its import folder before the first start is offered to setup." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/unifios</Config>
+  <Config Name="Inform address" Target="UOS_SYSTEM_IP" Default="" Mode="" Description="This server's address, which UniFi Network tells devices to inform at. On br0, the container's own address." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Version" Target="UOS_VERSION" Default="latest" Mode="" Description="The build to install: latest, the newest, release candidates included; stable, the newest official release; live, Ubiquiti's newest release, looked up at each start; or an exact version, such as 5.1.42." Type="Variable" Display="always" Required="false" Mask="false">latest</Config>
+  <Config Name="Debian updates" Target="UNIFIOS_DEBIAN_UPDATES" Default="tested" Mode="" Description="Which Debian security updates are installed: tested, the ones tested with each build; none, Ubiquiti's packages as shipped; latest, Debian's newest fixes at each start." Type="Variable" Display="advanced" Required="false" Mask="false">tested</Config>
+  <Config Name="Open 8443" Target="UNIFIOS_ALLOW_8443" Default="false" Mode="" Description="Set to true to open tcp 8443, UniFi Network's own web port, in the container's firewall. On bridge, publish the port as well." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Allow device loss" Target="UNIFIOS_ALLOW_DEVICE_LOSS" Default="false" Mode="" Description="Set to true to install the build Version names even when its UniFi Network no longer supports an adopted device, such as a USG." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Allow downgrade" Target="UNIFIOS_ALLOW_DOWNGRADE" Default="false" Mode="" Description="Set to true to install a build older than the one that last ran on this data." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Import file" Target="UNIFIOS_IMPORT_FILE" Default="" Mode="" Description="A UniFi Network backup elsewhere than the appdata folder's import folder, as a path in the container." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Server Manager" Target="UNIFIOS_MANAGER" Default="true" Mode="" Description="Set to false to leave out the UOS Server Manager, which runs the updates, resets and restarts asked for in UniFi OS." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Firewall" Target="UNIFIOS_FIREWALL" Default="true" Mode="" Description="Set to false to start UniFi OS without the container's firewall." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+</Container>
