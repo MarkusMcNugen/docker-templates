@@ -10,8 +10,14 @@
   <Support>https://forums.unraid.net/topic/69152-support-markusmcnugens-docker-repository/</Support>
   <Project>https://github.com/MarkusMcNugen/docker-CrushFTP</Project>
   <ReadMe>https://wiki.variablyconstant.com/docker-crushftp/how-to/run-on-unraid/</ReadMe>
-  <Overview>CrushFTP 10 and 11 or CrushMFT 27, for FTP, FTPS, SFTP, HTTPS and WebDAV, in one container. On first start it downloads the version set in CrushFTP version (CrushMFT 27 by default, or CrushFTP 10 or 11) into the Config folder, checks the download, and runs it as nobody:users. Each later start updates it to the vendor's newest build of that version; it is upgraded to a newer major version only when CrushFTP upgrade is set. [br][br]The first administrator, crushadmin, gets a random password in admin-password.txt in the Config folder: open the web UI, sign in, change it, and delete the file. Each version needs its own license from the vendor; CrushMFT 27 has a free license. [br][br]Moving from the old CrushFTP 10 image: the old image reset the administrator's password to a widely known value at every restart. The first start sets a new random password for that administrator in admin-password.txt, once, and the volume stays on CrushFTP 10.</Overview>
+  <Overview>CrushMFT 27 or CrushFTP 11, for FTP, FTPS, SFTP, HTTPS and WebDAV, in one container. On first start it downloads the version set in CrushFTP version (CrushMFT 27 by default, or CrushFTP 11) into the Config folder, checks the download, and runs it as nobody:users. Each later start updates it to the vendor's newest build of that version; it is upgraded to a newer major version only when CrushFTP upgrade is set. [br][br]The first administrator, crushadmin, gets a random password in admin-password.txt in the Config folder: open the web UI, sign in, change it, and delete the file. Each version needs its own license from the vendor; CrushMFT 27 has a free license. [br][br]Moving from the old CrushFTP 10 image: the old image reset the administrator's password to a widely known value at every restart. The first start sets a new random password for that administrator in admin-password.txt, once, and the volume stays on CrushFTP 10, which gets no more updates.</Overview>
   <Changes>
+### 2.1.0
+- CrushFTP 10 is no longer downloaded, because its vendor removed the download. A Config folder that already has it still starts, without updates. A new one needs your own copy of CrushFTP10.zip in the Config folder.
+- A CrushFTP 10 older than 10.8.5 prints a warning at every start, because attackers have taken over servers through a flaw in those versions (CVE-2025-54309). Upgrade it with CrushFTP upgrade.
+- On a Config folder that has settings but no program files, CrushFTP upgrade installs the version it is set to.
+- The start script's messages are in plain language, and the banner at start is drawn from the shape of CrushFTP's logo.
+
 ### 2.0.3
 - The owner of a volume made by the old image is changed to PUID:PGID file by file, so the update and the server no longer fail on files root left behind.
 - An update that cannot be installed changes nothing, and the installed build starts with a warning that shows the reason.
@@ -23,7 +29,7 @@
 
 Every change: https://github.com/MarkusMcNugen/docker-CrushFTP/blob/main/CHANGELOG.md
   </Changes>
-  <Date>2026-11-28</Date>
+  <Date>2026-12-31</Date>
   <License>MIT for the image. CrushFTP needs a license from its vendor; CrushMFT 27's is free.</License>
   <Category>Network:FTP Network:Web Backup: Cloud:</Category>
   <ExtraSearchTerms>crushftp crushmft ftp ftps sftp webdav https file-transfer mft</ExtraSearchTerms>
@@ -45,7 +51,7 @@ Every change: https://github.com/MarkusMcNugen/docker-CrushFTP/blob/main/CHANGEL
   <Config Name="Second HTTP port" Target="9090" Default="9090" Mode="tcp" Description="A second HTTP port CrushFTP opens." Type="Port" Display="advanced" Required="false" Mask="false">9090</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/crushftp" Mode="rw" Description="The CrushFTP folder: the program, settings, users, jobs, keys and logs, and admin-password.txt." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/crushftp</Config>
   <Config Name="Files" Target="/mnt/FTP/Shared" Default="" Mode="rw" Description="A share for users, such as /mnt/user/files. Give users access to it in the admin pages as /mnt/FTP/Shared." Type="Path" Display="always" Required="false" Mask="false"></Config>
-  <Config Name="CrushFTP version" Target="CRUSHFTP_VERSION" Default="27" Mode="" Description="The version installed in a new, empty Config folder: 27, 11 or 10. An installed version is not changed." Type="Variable" Display="always" Required="false" Mask="false">27</Config>
+  <Config Name="CrushFTP version" Target="CRUSHFTP_VERSION" Default="27" Mode="" Description="The version installed in a new, empty Config folder: 27, 11 or 10. 10 needs your own copy of CrushFTP10.zip in that folder, because its vendor removed the download. An installed version is not changed." Type="Variable" Display="always" Required="false" Mask="false">27</Config>
   <Config Name="CrushFTP upgrade" Target="CRUSHFTP_UPGRADE" Default="" Mode="" Description="11 or 27 upgrades an installed CrushFTP to that newer major version, which needs its own license." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="CrushFTP updates" Target="CRUSHFTP_UPDATES" Default="on" Mode="" Description="On updates the installed version to the vendor's newest build at each start; off runs the installed build without checking for a newer one." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
   <Config Name="Admin user" Target="CRUSH_ADMIN_USER" Default="crushadmin" Mode="" Description="The first administrator's name." Type="Variable" Display="advanced" Required="false" Mask="false">crushadmin</Config>
