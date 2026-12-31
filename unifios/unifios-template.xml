@@ -12,6 +12,11 @@
   <ReadMe>https://wiki.variablyconstant.com/docker-unifios/how-to/run-on-unraid/</ReadMe>
   <Overview>Ubiquiti's UniFi OS Server, with UniFi Network, in one container. The image contains no Ubiquiti code: the first start downloads Ubiquiti's own installer, about 760 MB, checks it against the SHA-256 Ubiquiti publishes and unpacks it, which takes a few minutes, and the log says when UniFi OS starts. [br][br]Set Inform address to this server's address, the one devices are told to inform at, then open the web interface on port 11443 and set UniFi OS up. Keep the device inform port at 8080 on the host. [br][br]Version chooses the build: latest, the newest including release candidates; stable, the newest official release; live, Ubiquiti's newest release, looked up at each start; or an exact version. With latest, stable or live, an update asked for in UniFi OS's interface is installed by the next start, which the restart policy in the Extra Parameters runs. An older build is refused over data a newer one has run on, and while a USG or another gateway UniFi Network 11 no longer supports is adopted, UniFi Network stays below 11. [br][br]To move from the classic UniFi Network application, put its backup, a .unf file, in the appdata folder's import folder before the first start. Setup offers to restore it when you sign in to a UI account; with a local account, restore it after setup on the Backups tab of UniFi OS's Control Plane. [br][br]A firewall inside the container lets in only the ports Ubiquiti publishes and drops the rest. On bridge, publish any other port your devices or features use; on br0 the container has an address of its own on your LAN, and its ports need no publishing. [br][br]Leave Privileged off and keep the Extra Parameters: they give systemd a private cgroup namespace and UniFi OS the capabilities it needs, and the start drops SYS_ADMIN once it has used it.</Overview>
   <Changes>
+### 2026.12.31
+- UniFi OS Server 6.0.27 is the oldest build offered, after Ubiquiti's Security Advisory Bulletin 075 listed nine flaws in 6.0.24 and earlier, three of them Critical. A Version set to 6.0.24 or a 5.x build now stops the start; set it to 6.0.27 or latest.
+- While UniFi Network sees or has adopted a USG or another gateway UniFi Network 11 no longer supports, UniFi OS's Auto Update for Network is turned off.
+- The daily release stops when a new Security Advisory Bulletin names UniFi OS Server, until the oldest build offered is set from it.
+
 ### 2026.12.20
 - First release: UniFi OS Server, with UniFi Network, installed on the first start from Ubiquiti's own installer and checked against Ubiquiti's SHA-256.
 - Version chooses latest, stable, live or an exact build, and an older build is refused over data a newer one has run on.
@@ -21,7 +26,7 @@
 
 Every change: https://github.com/MarkusMcNugen/docker-unifios/blob/main/CHANGELOG.md
   </Changes>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-31</Date>
   <License>GPL-3.0</License>
   <Category>Network:Management</Category>
   <ExtraSearchTerms>unifi unifi-os uos ubiquiti ubnt unifi-network unifi-controller controller network-application</ExtraSearchTerms>
@@ -42,7 +47,7 @@ Every change: https://github.com/MarkusMcNugen/docker-unifios/blob/main/CHANGELO
   <Config Name="Device discovery" Target="10002" Default="10001" Mode="udp" Description="Device discovery on your LAN. The image's relay on the container's 10002 passes each discovery broadcast on to both of UniFi OS's listeners on 10001. Keep 10001 on the host: devices broadcast to it." Type="Port" Display="always" Required="false" Mask="false">10001</Config>
   <Config Name="Appdata" Target="/unifios" Default="/mnt/user/appdata/unifios" Mode="rw" Description="UniFi OS's data, UniFi Network's database and the installer cache. A classic UniFi Network backup put in its import folder before the first start is offered to setup." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/unifios</Config>
   <Config Name="Inform address" Target="UOS_SYSTEM_IP" Default="" Mode="" Description="This server's address, which UniFi Network tells devices to inform at. On br0, the container's own address." Type="Variable" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Version" Target="UOS_VERSION" Default="latest" Mode="" Description="The build to install: latest, the newest, release candidates included; stable, the newest official release; live, Ubiquiti's newest release, looked up at each start; or an exact version, such as 5.1.42." Type="Variable" Display="always" Required="false" Mask="false">latest</Config>
+  <Config Name="Version" Target="UOS_VERSION" Default="latest" Mode="" Description="The build to install: latest, the newest, release candidates included; stable, the newest official release; live, Ubiquiti's newest release, looked up at each start; or an exact version, such as 6.0.27." Type="Variable" Display="always" Required="false" Mask="false">latest</Config>
   <Config Name="Debian updates" Target="UNIFIOS_DEBIAN_UPDATES" Default="tested" Mode="" Description="Which Debian security updates are installed: tested, the ones tested with each build; none, Ubiquiti's packages as shipped; latest, Debian's newest fixes at each start." Type="Variable" Display="advanced" Required="false" Mask="false">tested</Config>
   <Config Name="Open 8443" Target="UNIFIOS_ALLOW_8443" Default="false" Mode="" Description="Set to true to open tcp 8443, UniFi Network's own web port, in the container's firewall. On bridge, publish the port as well." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Allow device loss" Target="UNIFIOS_ALLOW_DEVICE_LOSS" Default="false" Mode="" Description="Set to true to install the build Version names even when its UniFi Network no longer supports an adopted device, such as a USG." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
